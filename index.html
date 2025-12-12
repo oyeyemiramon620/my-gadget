@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MyGadgetStore — Affordable Gadgets</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#0b74de;
+      --accent-2:#0a66c2;
+      --success:#00a859;
+      --shadow: 0 8px 20px rgba(12,20,40,0.08);
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial;
+      background:var(--bg);
+      color:#0f1720;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* HEADER / NAV */
+    header.site-header{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:white;
+      padding:18px 20px;
+      position:sticky;
+      top:0;
+      z-index:80;
+      box-shadow:0 2px 8px rgba(11,20,40,0.08);
+    }
+    .header-inner{
+      max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;
+    }
+    .brand{font-weight:700;font-size:20px;letter-spacing:.2px}
+    nav.main-nav{display:flex;gap:14px;align-items:center}
+    nav.main-nav a{color:rgba(255,255,255,0.95);text-decoration:none;font-weight:600}
+    .search-wrap{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);padding:6px;border-radius:10px}
+    .search-wrap input{border:0;background:transparent;color:white;outline:none;padding:6px 8px;width:220px}
+    .icon-btn{background:rgba(255,255,255,0.14);border:0;color:white;padding:8px 10px;border-radius:8px;cursor:pointer;font-weight:600}
+    .cart-btn{background:transparent;border:2px solid rgba(255,255,255,0.18);color:white;padding:8px 10px;border-radius:10px;cursor:pointer}
+
+    /* HERO */
+    .hero{max-width:1100px;margin:22px auto;padding:28px;border-radius:14px;background:linear-gradient(180deg,#fff,#f8fbff);box-shadow:var(--shadow);display:flex;gap:24px;align-items:center}
+    .hero-left{flex:1;padding:4px 12px}
+    .hero h1{margin:0 0 8px;font-size:28px}
+    .hero p{margin:0 0 16px;color:var(--muted)}
+    .hero .cta{background:var(--accent);color:white;padding:12px 18px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+    .hero-visual{width:320px;max-width:35%;border-radius:10px;overflow:hidden;box-shadow:0 6px 20px rgba(11,20,40,0.06)}
+
+    /* LAYOUT */
+    .main{max-width:1100px;margin:26px auto;padding:0 18px}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:22px}
+    @media (max-width:900px){ .grid{grid-template-columns:1fr} .hero{flex-direction:column} .hero-visual{max-width:100%;width:100%} .search-wrap input{width:120px} }
+
+    /* PRODUCTS */
+    .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+    .card{background:var(--card);border-radius:12px;padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;transition:transform .18s ease,box-shadow .18s ease}
+    .card:hover{transform:translateY(-6px)}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+    .card .title{font-weight:700}
+    .price{font-weight:800;color:var(--success)}
+    .add-btn{margin-top:auto;background:var(--accent);color:white;border:0;padding:10px;border-radius:10px;cursor:pointer;font-weight:700}
+
+    /* SIDEBAR CART */
+    .sidebar{position:relative}
+    .cart-panel{position:sticky;top:100px;background:var(--card);padding:14px;border-radius:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+    .cart-empty{color:var(--muted);text-align:center;padding:18px;border-radius:8px;background:#fbfcff}
+    .cart-item{display:flex;gap:10px;align-items:center;border-bottom:1px solid #f0f2f5;padding-bottom:10px;margin-bottom:10px}
+    .cart-item img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+    .qty{display:flex;gap:6px;align-items:center}
+    .muted-btn{background:#f2f4f8;border:0;padding:6px 8px;border-radius:8px;cursor:pointer}
+    .checkout{background:var(--success);color:white;border:0;padding:10px;border-radius:10px;font-weight:800;cursor:pointer}
+
+    /* CONTACT */
+    .contact{margin-top:30px;background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow)}
+    .contact h3{margin:0 0 8px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .form-row input,.form-row textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eaf0}
+    .form-row textarea{grid-column:1/-1;min-height:100px;resize:vertical}
+
+    /* FOOTER */
+    footer{max-width:1100px;margin:28px auto;padding:18px;color:var(--muted);text-align:center}
+
+    /* SMALL HELPERS */
+    .badge{background:#fff;padding:6px 8px;border-radius:999px;box-shadow:0 4px 14px rgba(11,20,40,0.06);font-weight:700}
+    .search-results{position:absolute;background:white;width:100%;top:44px;border-radius:10px;padding:8px;box-shadow:0 12px 30px rgba(11,20,40,0.08);z-index:50}
+    .sr-item{padding:8px;border-radius:8px;cursor:pointer}
+    .sr-item:hover{background:#f5f7fb}
+  </style>
+</head>
+<body>
+
+  <!-- HEADER / NAV -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div class="brand">MyGadgetStore</div>
+        <div class="badge">Affordable gadgets • Fast shipping</div>
+      </div>
+
+      <nav class="main-nav" role="navigation" aria-label="Main">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#contact-section">Contact</a>
+        <a href="#about" id="about-link">About</a>
+
+        <div style="position:relative">
+          <div class="search-wrap" id="searchWrap">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 10-1.397 1.398h-.001l3.85 3.85a1 1 0 001.415-1.415l-3.85-3.85zM12 6.5A5.5 5.5 0 116.5 1 5.5 5.5 0 0112 6.5z"/></svg>
+            <input id="searchInput" placeholder="Search products..." aria-label="Search products">
+          </div>
+          <div id="searchResults" class="search-results" style="display:none"></div>
+        </div>
+
+        <button class="icon-btn cart-btn" id="open-cart">Cart (<span id="cartCount">0</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home" role="region" aria-label="hero banner">
+    <div class="hero-left">
+      <h1>Quality gadgets, prices you’ll love.</h1>
+      <p>Curated gadgets for everyday life — smartwatches, earbuds, power banks and more. Secure payments, quick delivery.</p>
+      <div style="display:flex;gap:12px;align-items:center">
+        <button class="hero-cta cta-button" onclick="scrollToShop()" style="background:var(--accent);color:white;padding:12px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:700">Shop Now</button>
+        <a href="#contact-section" style="color:var(--muted);font-weight:600;text-decoration:none">Get help →</a>
+      </div>
+      <div style="margin-top:12px;color:var(--muted)"><small>Pro freelance website by you — ready to deliver to clients.</small></div>
+    </div>
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1510557880182-3d4d3f27b9e3?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=6b54c53b9e7ce15f21d08bf056c831f7"
+           alt="Gadgets" style="width:100%;height:100%;object-fit:cover">
+    </div>
+  </section>
+
+  <!-- MAIN -->
+  <main class="main" id="shop">
+    <div class="grid">
+
+      <!-- PRODUCTS LIST -->
+      <section>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+          <h2 style="margin:0">Products</h2>
+          <div style="color:var(--muted)">Showing <span id="visibleCount">0</span> products</div>
+        </div>
+
+        <div class="products" id="productsGrid" aria-live="polite">
+          <!-- JS injects cards -->
+        </div>
+      </section>
+
+      <!-- SIDEBAR / CART -->
+      <aside class="sidebar">
+        <div class="cart-panel" id="cartPanel" aria-live="polite">
+          <h3 style="margin:0 0 6px">Your Cart</h3>
+          <div id="cartItemsContainer"></div>
+          <div id="cartSummary" style="display:none">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+              <div style="font-weight:700">Total</div>
+              <div id="cartTotal" style="font-weight:800;color:var(--success)">₦0</div>
+            </div>
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <input id="customerEmail" type="email" placeholder="Email for receipt" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef8" />
+              <button class="checkout" id="checkoutBtn">Checkout</button>
+            </div>
+            <small style="display:block;margin-top:8px;color:var(--muted)">Pay securely with Paystack. (Server-side verification recommended.)</small>
+          </div>
+
+          <div id="cartEmpty" class="cart-empty" style="display:none">
+            Your cart is empty — add something you love.
+          </div>
+
+        </div>
+      </aside>
+    </div>
+
+    <!-- CONTACT -->
+    <section id="contact-section" class="contact" aria-labelledby="contact-heading">
+      <h3 id="contact-heading">Contact Us</h3>
+      <p style="color:var(--muted);margin-top:6px">Questions, custom orders, or help delivering to your client? Send us a message.</p>
+      <div style="margin-top:12px">
+        <form id="contactForm" onsubmit="handleContact(event)">
+          <div class="form-row">
+            <input id="contactName" placeholder="Your name" required>
+            <input id="contactPhone" placeholder="Phone (optional)">
+          </div>
+          <div class="form-row" style="margin-top:10px">
+            <textarea id="contactMessage" placeholder="How can we help?" required></textarea>
+          </div>
+          <div style="margin-top:8px;display:flex;gap:8px;align-items:center">
+            <button type="submit" class="icon-btn" style="background:var(--accent);color:white">Send Message</button>
+            <a href="mailto:you@mygadgetstore.com" style="color:var(--muted);font-weight:700;text-decoration:none">Or email: you@mygadgetstore.com</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> MyGadgetStore — Built by your freelancer. • <a href="https://twitter.com/" target="_blank" style="color:var(--muted);text-decoration:none">Twitter</a> • <a href="https://wa.me/234" target="_blank" style="color:var(--muted);text-decoration:none">WhatsApp</a>
+  </footer>
+
+  <!-- Paystack inline -->
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+
+  <script>
+    /***********************
+     * PRODUCTS (editable)
+     ***********************/
+    const PRODUCTS = [
+      { id:'p1', title:'Smart Fitness Watch', price:25000, img:'https://i.imgur.com/3g7nmJC.jpeg', desc:'Heart-rate, notifications, long battery.' },
+      { id:'p2', title:'Wireless Bluetooth Earbuds', price:18500, img:'https://i.imgur.com/xZL3C92.jpeg', desc:'Compact charging case • Clear sound.' },
+      { id:'p3', title:'20000mAh Power Bank', price:14000, img:'https://i.imgur.com/WsT9dFS.jpeg', desc:'Fast charge, dual output.' },
+      { id:'p4', title:'Wireless Headphones', price:32000, img:'https://i.imgur.com/0eXcJQH.jpeg', desc:'Noise-canceling over-ear design.' },
+      { id:'p5', title:'Mini Bluetooth Speaker', price:6000, img:'https://i.imgur.com/2c6oB2Q.jpeg', desc:'Portable • 10h playtime.' },
+      { id:'p6', title:'Universal Phone Mount', price:2500, img:'https://i.imgur.com/9zXxWbM.jpeg', desc:'Car & desk friendly mount.' }
+    ];
+
+    /***********************
+     * CART (localStorage)
+     ***********************/
+    const CART_KEY = 'mygadgetstore_cart_v1';
+    const el = id => document.getElementById(id);
+
+    function getCart(){ return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); }
+    function saveCart(cart){ localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+
+    function addToCart(id){
+      const cart = getCart();
+      const item = cart.find(i => i.id === id);
+      if(item) item.qty++;
+      else {
+        const p = PRODUCTS.find(x => x.id === id);
+        cart.push({ id: p.id, title: p.title, price: p.price, qty:1, img: p.img });
+      }
+      saveCart(cart); renderCart(); toast('Added to cart');
+    }
+
+    function changeQty(id, delta){
+      let cart = getCart();
+      const item = cart.find(i => i.id === id);
+      if(!item) return;
+      item.qty += delta;
+      if(item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      saveCart(cart); renderCart();
+    }
+
+    function removeItem(id){
+      let cart = getCart();
+      cart = cart.filter(i => i.id !== id);
+      saveCart(cart); renderCart();
+    }
+
+    function cartTotals(){
+      const cart = getCart();
+      const total = cart.reduce((s,i)=> s + i.price * i.qty, 0);
+      const count = cart.reduce((s,i)=> s + i.qty, 0);
+      return { total, count };
+    }
+
+    /***********************
+     * RENDER PRODUCTS
+     ***********************/
+    const productsGrid = document.getElementById('productsGrid');
+    const visibleCount = el('visibleCount');
+
+    function renderProducts(list = PRODUCTS){
+      productsGrid.innerHTML = '';
+      list.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${p.img}" alt="${escapeHtml(p.title)}">
+          <div class="title">${escapeHtml(p.title)}</div>
+          <div style="color:var(--muted);font-size:14px">${escapeHtml(p.desc)}</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px">
+            <div class="price">₦${numberWithCommas(p.price)}</div>
+            <button class="add-btn" data-id="${p.id}">Add to cart</button>
+          </div>
+        `;
+        productsGrid.appendChild(card);
+      });
+      visibleCount.innerText = list.length;
+      // attach listeners
+      document.querySelectorAll('.add-btn').forEach(b=>{
+        b.addEventListener('click', e => addToCart(e.currentTarget.dataset.id));
+      });
+    }
+
+    /***********************
+     * RENDER CART
+     ***********************/
+    const cartItemsContainer = el('cartItemsContainer');
+    const cartPanel = el('cartPanel');
+    const cartSummary = el('cartSummary');
+    const cartEmpty = el('cartEmpty');
+    const cartCountEl = el('cartCount');
+    const cartTotalEl = el('cartTotal');
+    const checkoutBtn = el('checkoutBtn');
+
+    function renderCart(){
+      const cart = getCart();
+      cartItemsContainer.innerHTML = '';
+      if(cart.length === 0){
+        cartEmpty.style.display = 'block';
+        cartSummary.style.display = 'none';
+      } else {
+        cartEmpty.style.display = 'none';
+        cartSummary.style.display = 'block';
+        cart.forEach(i => {
+          const row = document.createElement('div');
+          row.className = 'cart-item';
+          row.innerHTML = `
+            <img src="${i.img}" alt="${escapeHtml(i.title)}">
+            <div style="flex:1">
+              <div style="font-weight:700">${escapeHtml(i.title)}</div>
+              <div style="color:var(--muted);font-size:13px">₦${numberWithCommas(i.price)} × ${i.qty}</div>
+              <div class="qty" style="margin-top:8px">
+                <button class="muted-btn" data-op="dec" data-id="${i.id}">-</button>
+                <div style="min-width:28px;text-align:center">${i.qty}</div>
+                <button class="muted-btn" data-op="inc" data-id="${i.id}">+</button>
+                <button class="muted-btn" style="margin-left:8px;background:#ffecec" data-op="remove" data-id="${i.id}">Remove</button>
+              </div>
+            </div>
+          `;
+          cartItemsContainer.appendChild(row);
+        });
+      }
+      const totals = cartTotals();
+      cartCountEl.innerText = totals.count;
+      cartTotalEl.innerText = '₦' + numberWithCommas(totals.total);
+      // attach qty listeners
+      cartItemsContainer.querySelectorAll('[data-op]').forEach(btn=>{
+        btn.addEventListener('click', e=>{
+          const id = e.currentTarget.dataset.id;
+          const op = e.currentTarget.dataset.op;
+          if(op === 'inc') changeQty(id, 1);
+          if(op === 'dec') changeQty(id, -1);
+          if(op === 'remove') removeItem(id);
+        });
+      });
+    }
+
+    /***********************
+     * SEARCH
+     ***********************/
+    const searchInput = el('searchInput');
+    const searchResults = el('searchResults');
+
+    searchInput.addEventListener('input', function(){
+      const q = this.value.trim().toLowerCase();
+      if(!q){ searchResults.style.display='none'; renderProducts(PRODUCTS); return; }
+      const results = PRODUCTS.filter(p => p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+      searchResults.innerHTML = results.map(r => `<div class="sr-item" data-id="${r.id}">${escapeHtml(r.title)} — ₦${numberWithCommas(r.price)}</div>`).join('') || '<div style="padding:8px;color:var(--muted)">No results</div>';
+      searchResults.style.display = 'block';
+      // click on suggestion -> show product only
+      searchResults.querySelectorAll('.sr-item').forEach(node=>{
+        node.addEventListener('click', () => {
+          const pid = node.dataset.id;
+          const found = PRODUCTS.find(p => p.id === pid);
+          renderProducts(found ? [found] : []);
+          searchResults.style.display = 'none';
+        });
+      });
+    });
+
+    document.addEventListener('click', e => {
+      if(!el('searchWrap')?.contains(e.target)) searchResults.style.display = 'none';
+    });
+
+    /***********************
+     * PAYSTACK CHECKOUT
+     ***********************/
+    // IMPORTANT: replace the public key below with your Paystack public key (pk_test_... or pk_live_...)
+    const PAYSTACK_PUBLIC_KEY = "YOUR_PAYSTACK_PUBLIC_KEY_HERE";
+
+    checkoutBtn.addEventListener('click', function(){
+      const email = el('customerEmail').value.trim();
+      if(!email){ alert('Enter an email for the receipt.'); el('customerEmail').focus(); return; }
+      const cart = getCart();
+      if(cart.length === 0){ alert('Your cart is empty'); return; }
+      const amount = cart.reduce((s,i)=>s + i.price * i.qty, 0);
+      if(!PAYSTACK_PUBLIC_KEY || PAYSTACK_PUBLIC_KEY.includes('YOUR')) { alert('Set your Paystack public key in the HTML file.'); return; }
+
+      const reference = 'MGS' + Date.now() + Math.floor(Math.random()*999);
+      const handler = PaystackPop.setup({
+        key: PAYSTACK_PUBLIC_KEY,
+        email: email,
+        amount: amount * 100,
+        currency: 'NGN',
+        ref: reference,
+        metadata: {
+          custom_fields: [
+            { display_name: "Order Items", variable_name: "order_items", value: JSON.stringify(cart) }
+          ]
+        },
+        callback: function(resp){
+          // Client-side callback — important: verify server-side before fulfilling order
+          localStorage.removeItem(CART_KEY);
+          renderCart();
+          window.location.href = `thankyou.html?reference=${resp.reference}&email=${encodeURIComponent(email)}`;
+        },
+        onClose: function(){
+          toast('Payment window closed');
+        }
+      });
+      handler.openIframe();
+    });
+
+    /***********************
+     * CONTACT FORM (mailto fallback)
+     ***********************/
+    function handleContact(e){
+      e.preventDefault();
+      const name = el('contactName').value.trim();
+      const phone = el('contactPhone').value.trim();
+      const message = el('contactMessage').value.trim();
+      if(!name || !message){ alert('Please provide name and message.'); return; }
+      const subject = encodeURIComponent(`Contact from ${name} — MyGadgetStore`);
+      const body = encodeURIComponent(`Name: ${name}\nPhone: ${phone}\n\nMessage:\n${message}`);
+      // open mail client
+      window.location.href = `mailto:you@mygadgetstore.com?subject=${subject}&body=${body}`;
+    }
+
+    /***********************
+     * HELPERS & UI
+     ***********************/
+    function numberWithCommas(x){ return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+    function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    function toast(msg){
+      const t = document.createElement('div');
+      t.textContent = msg;
+      t.style.position = 'fixed';
+      t.style.right = '18px';
+      t.style.bottom = '18px';
+      t.style.padding = '10px 14px';
+      t.style.background = 'rgba(15,23,36,0.95)';
+      t.style.color = 'white';
+      t.style.borderRadius = '10px';
+      t.style.boxShadow = '0 8px 24px rgba(12,20,40,0.12)';
+      document.body.appendChild(t);
+      setTimeout(()=> t.style.opacity = '0', 2200);
+      setTimeout(()=> t.remove(), 2800);
+    }
+
+    function scrollToShop(){ document.getElementById('shop').scrollIntoView({behavior:'smooth'}); }
+
+    /***********************
+     * INIT
+     ***********************/
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      renderCart();
+      el('year').innerText = new Date().getFullYear();
+      el('open-cart').addEventListener('click', ()=>{ window.scrollTo({top:0,behavior:'smooth'}); el('cartPanel').scrollIntoView({behavior:'smooth'}); });
+      // hide searchResults on resize for small screens
+      window.addEventListener('resize', ()=> { if(window.innerWidth < 520) searchResults.style.display = 'none'; });
+    });
+
+    // small helper to open a thankyou page if you later add it (optional)
+    // Note: you may create thankyou.html like earlier provided code
+  </script>
+
+</body>
+</html>
